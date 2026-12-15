@@ -48,6 +48,8 @@ internal static class SelfTest
             if (Live && !Sample) live = await LiveScan();
             await Render(Sample || live is null ? SampleNetwork() : live);
             await Placement();
+            var feedback = Feedback.SelfTest(Dir!);
+            Check("Send feedback: window drawn, ticket sent to a stand-in desk", feedback.Ok, feedback.Detail);
             SingleInstanceCheck();
             await UpdateChecks();
         }

@@ -27,6 +27,7 @@ Finds every device on your network and works out what each one is: PCs, servers,
 - **Export** what's shown as a web page, CSV (Excel), JSON or text.
 - **Any network:** pick an adapter, or type a range: `192.168.1.0/24`, `192.168.1.1-254`, `172.16.0.20-172.16.0.80` (up to 4,096 addresses).
 - **Needs no administrator rights** and installs no drivers. It only asks devices questions they answer to anyone on the network.
+- **Send feedback** from the sidebar: report a problem, ask a question or suggest an idea without leaving the app. You get a ticket number and a page to follow it, plus an answer by email if you leave an address. Diagnostic info (app version, system, whether it runs as administrator, and its settings) is included only if you leave it ticked, and you can read it first.
 - **pxd standard:** dark pxd title bar, remembers its window, one copy at a time, installed and kept up to date by **[pxd Toolkit](https://github.com/pxdtek/pxdToolkit)**.
 
 | Computers & servers | TVs & media |
