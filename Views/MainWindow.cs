@@ -162,6 +162,13 @@ public sealed partial class MainWindow : Window
         ToolTip.SetTip(feedback, "Report a problem, ask a question or suggest an idea. You get a ticket to follow.");
         feedback.Click += (_, _) => Feedback.Show(this);
         foot.Children.Add(feedback);
+        var donate = new Button { Name = "DonateButton", Content = pxdStandard.pxdStore.DonateLabel, Classes = { "ghost" }, HorizontalAlignment = HorizontalAlignment.Stretch };
+        ToolTip.SetTip(donate, pxdStandard.pxdStore.DonateNote);
+        donate.Click += (_, _) =>
+        {
+            if (!pxdStandard.pxdStore.Donate()) ShowNotice("Couldn't open a browser. The page is " + pxdStandard.pxdStore.DonateUrl);
+        };
+        foot.Children.Add(donate);
         foot.Children.Add(new TextBlock { Text = $"Version {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)}", Classes = { "muted" }, FontSize = 11, Margin = new Thickness(4, 2, 0, 0) });
         DockPanel.SetDock(foot, Dock.Bottom);
         dock.Children.Add(foot);

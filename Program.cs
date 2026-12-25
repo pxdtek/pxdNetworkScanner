@@ -14,7 +14,7 @@ internal static class Program
     public const string UpdateAsset = @"^pxdNetworkScanner-.*-win-x64\.zip$";
 
     /// <summary>Runs that never update first: the build step and --report (a script waits for this process and its exit code).</summary>
-    public static readonly string[] NoUpdateArgs = ["--write-icon", "--report"];
+    public static readonly string[] NoUpdateArgs = ["--write-icon", "--store-assets", "--report"];
 
     /// <summary>%APPDATA%\pxdNetworkScanner (window placement, remembered devices), or PXDNS_DATA (tests).</summary>
     public static string DataFolder =>
@@ -35,7 +35,7 @@ internal static class Program
     {
         // pxd standard rule 6: an installed copy updates itself before it opens, however it was started. A no-op for dev
         // builds (bin\), --self-test, PXD_NO_UPDATE=1, offline or when neither pxdtek.com nor GitHub answers in time; when it updated, the new copy is already starting.
-        if (!args.Any(a => NoUpdateArgs.Contains(a, StringComparer.OrdinalIgnoreCase))
+        if (!pxdStandard.pxdStore.IsPackaged && !args.Any(a => NoUpdateArgs.Contains(a, StringComparer.OrdinalIgnoreCase))
             && pxdStandard.pxdUpdate.BeforeStart(UpdateRepo, UpdateAsset, args))
             return 0;
 
@@ -43,6 +43,14 @@ internal static class Program
         {
             BuildAvaloniaApp().SetupWithoutStarting();
             BrandIcon.Write(icon);
+            return 0;
+        }
+
+        // Build step: the Store package's logos (packaging\build-msix.ps1).
+        if (After(args, "--store-assets") is { } assetDir)
+        {
+            BuildAvaloniaApp().SetupWithoutStarting();
+            StoreAssets.WriteLogos(assetDir);
             return 0;
         }
 
